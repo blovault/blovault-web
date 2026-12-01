@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Open BLO VAULT</title>
+<style>
+:root{--bg:#FBFCFE;--surface:#FFFFFF;--primary:#2453FF;--on-primary:#FFFFFF;--text:#0E1422;--text2:#3E475A;--border:#E3E7EE}
+@media (prefers-color-scheme:dark){:root{--bg:#0F131B;--surface:#161B26;--primary:#7C9BFF;--on-primary:#0F131B;--text:#F5F7FB;--text2:#B4BDCC;--border:#232A38}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+main{max-width:440px;margin:0 auto;padding:72px 20px}
+h1{font-size:1.75rem;line-height:1.2;letter-spacing:-.015em;margin:0 0 12px}
+p{color:var(--text2);margin:0 0 24px}
+.btn{display:block;text-align:center;background:var(--primary);color:var(--on-primary);font-weight:600;text-decoration:none;padding:15px 20px;border-radius:14px;min-height:48px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.alt{margin-top:28px;font-size:.9375rem}
+.alt a{color:var(--primary)}
+</style>
+</head>
+<body>
+<main>
+<h1>Open BLO VAULT</h1>
+<p>Tap the button to open the app on this iPhone.</p>
+<a class="btn" href="blovault://open">Open BLO VAULT</a>
+<p class="alt">Nothing happens? The app may not be installed. Beta testers can open it from <a href="itms-beta://">TestFlight</a>, or reply to our email for help.</p>
+</main>
+<script>setTimeout(function(){location.href='blovault://open'},300)</script>
+</body>
+</html>
