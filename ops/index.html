@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#FBFCFE" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F131B" media="(prefers-color-scheme: dark)">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Ie9Ca3x5DgvUd6E2iyhGcA7XSBy4jF/eS0dWnnYBAR8=' 'sha256-ekpHNQ8ldvVHH36cLr0Q8Sw3xQfSiOYTihwYa+qxbZ4='; connect-src 'self' https://nagsivpurrsrkwfdojdj.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https: https://nagsivpurrsrkwfdojdj.supabase.co; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-Ie9Ca3x5DgvUd6E2iyhGcA7XSBy4jF/eS0dWnnYBAR8=' 'sha256-TQMRbnsaPlASU2xaK2FRLqxaLsNJ+GDVv61od3FDvPE='; connect-src 'self' https://nagsivpurrsrkwfdojdj.supabase.co; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https: https://nagsivpurrsrkwfdojdj.supabase.co; base-uri 'none'; form-action 'self'">
 <script>if(location.protocol==='http:'&&location.hostname==='blovault.com')location.replace('https://'+location.host+location.pathname+location.search+location.hash);</script>
 <meta name="robots" content="noindex,nofollow">
 <title>BLO VAULT Ops</title>
@@ -821,7 +821,7 @@ body.mopen{overflow:hidden}
     <section><div class="sechead"><h2>Recent commits</h2></div>${table(['When','Commit','Subject','Shipped'],commits,'No commits.')}</section>
     <section><div class="sechead"><h2>CI</h2></div>${table(['When','Workflow','Result','>Minutes'],ci,'No CI runs.')}</section>`;
   };
-  const TM_COL={karina:['#E3DAFF','#4B2BB3'],yujin:['#FFE0C2','#8A3D00'],tiffany:['#D6F0E6','#0B5A3E'],wonyoung:['#FFD9E8','#9C1F57'],winter:['#D3ECFF','#0B4F86'],yoona:['#E2F2D0','#36610B'],sejeong:['#FFF0B8','#6E5200']};
+  const TM_COL={karina:['#E3DAFF','#4B2BB3'],yujin:['#FFE0C2','#8A3D00'],rose:['#D6F0E6','#0B5A3E'],wonyoung:['#FFD9E8','#9C1F57'],winter:['#D3ECFF','#0B4F86'],yoona:['#E2F2D0','#36610B'],jisoo:['#FFF0B8','#6E5200'],hyein:['#DCE3FF','#2A3E8F']};
   const TM_ST={working:['일하는 중','var(--good)'],waiting:['대기','#8A93A5'],blocked:['막힘','#D9A400']};
   const tmPill=m=>{const k=TM_ST[m.status]?m.status:'waiting';return `<span class="tmpill ${k}">${TM_ST[k][0]}</span>`};
   const tmCol=id=>TM_COL[id]||['#E6E9F0','#3E475A'];
@@ -832,7 +832,7 @@ body.mopen{overflow:hidden}
   }
   const tmAv=(m,big)=>{const c=tmCol(m.id),st=TM_ST[m.status]||TM_ST.waiting;return `<span class="tmav${big?' big':''}" style="background:${c[0]};color:${c[1]}">${tmUrls[m.id]?`<img src="${esc(tmUrls[m.id])}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%">`:esc(String(m.name||'?').charAt(0))}<span class="tmdot" role="img" aria-label="${st[0]}" style="background:${st[1]}"></span></span>`};
   const tmTeam=()=>{const t=dev&&dev.data&&dev.data.team;return t&&typeof t==='object'?t:null};
-  const TM_ZONES=[['Leadership',['karina']],['Product Quality',['yujin','tiffany']],['Brand & Growth',['wonyoung','winter']],['Operations & Support',['yoona','sejeong']]];
+  const TM_ZONES=[['Leadership',['karina']],['Product Quality',['yujin','rose','hyein']],['Brand & Growth',['wonyoung','winter']],['Operations & Support',['yoona','jisoo']]];
   let tmRepAll=false;
   const tmDate=w=>{const m=/^(\d{1,2})\/(\d{1,2})/.exec(String(w||''));if(!m)return null;const n=new Date(),t0=new Date(n.getFullYear(),n.getMonth(),n.getDate());let d=new Date(n.getFullYear(),m[1]-1,m[2]);if(d<new Date(t0.getTime()-18144e6))d=new Date(n.getFullYear()+1,m[1]-1,m[2]);return {d,t0}};
   const MK_P=[['youtube','YouTube','var(--accent)'],['tiktok','TikTok','var(--teal)'],['instagram','Instagram','var(--warn)']];
